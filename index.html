@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gazi MTAL Kütüphanesi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.20.0/firebase-firestore.js"></script>
+</head>
+<body>
+    <div class="navbar">
+        <span>📚 Gazi MTAL Kütüphane Sistemi</span>
+        <div>
+            <a href="index.html">Katalog</a>
+            <a href="admin.html" id="admin-link" style="display: none;">Yönetici Paneli</a>
+            <span id="auth-status" style="margin-left: 20px;"></span>
+            <button id="logout-btn" onclick="handleLogout()" style="display: none;">Çıkış Yap</button>
+        </div>
+    </div>
+    <div class="container">
+
+        <div id="login-section" class="auth-section" style="display: none;">
+            <h2>Giriş Ekranı</h2>
+            <input type="email" id="login-email" placeholder="E-posta" required>
+            <input type="password" id="login-password" placeholder="Şifre" required>
+            <button onclick="handleLogin()">Giriş Yap</button>
+        </div>
+
+        <div id="register-section" class="auth-section" style="display: none;">
+            <h2>Yeni Kullanıcı Kaydı</h2>
+            <input type="email" id="register-email" placeholder="E-posta" required>
+            <input type="password" id="register-password" placeholder="Şifre" required>
+            <button onclick="handleRegister()">Kayıt Ol</button>
+        </div>
+        
+        <div id="catalog-container">
+            </div>
+    </div>
+    
+    <footer class="footer">
+        <p>© 2025 Gazi MTAL Kütüphanesi Yazılımı.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
